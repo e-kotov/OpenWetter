@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate release tag and private signing configuration
         shell: bash
         run: |
@@ -79,14 +79,14 @@ jobs:
           if n!=1:raise RuntimeError('Cannot find exactly one versionCode')
           path.write_text(text)
           PYCODE
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       - name: Install Android SDK platform, build tools, and signer
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           gradle-version: '8.9'
       - name: Build unsigned release APK
@@ -115,7 +115,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose --print-certs "dist/OpenWetter-$RELEASE_TAG.apk"
           (cd dist && sha256sum "OpenWetter-$RELEASE_TAG.apk" > SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: openwetter-signed-release
           path: |

@@ -22,8 +22,8 @@ jobs:
       run:
         working-directory: tools/icon-rs
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install Rust and the zig linker (targets an older glibc)
@@ -32,7 +32,7 @@ jobs:
           rustup default stable
           rustup target add x86_64-unknown-linux-gnu
           pip install ziglang cargo-zigbuild
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -50,7 +50,7 @@ jobs:
           cp target/x86_64-unknown-linux-gnu/release/icon-rs dist/icon-rs-x86_64-linux
           dist/icon-rs-x86_64-linux --version
           (cd dist && sha256sum icon-rs-x86_64-linux > SHA256SUMS && cat SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: icon-rs-x86_64-linux
           path: tools/icon-rs/dist/
@@ -64,12 +64,12 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: icon-rs-x86_64-linux
           path: dist
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/icon-rs-x86_64-linux
       - name: Publish the rolling "publisher" release
